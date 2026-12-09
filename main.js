@@ -2,6 +2,28 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s) => document.querySelector(s);
 $('#year').textContent = new Date().getFullYear();
 
+// Nav
+const nav = $('#nav'), burger = $('#burger');
+const onScroll = () => nav.classList.toggle('solid', scrollY > 40);
+addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+function setMenu(open) {
+  nav.classList.toggle('open', open);
+  burger.setAttribute('aria-expanded', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+}
+burger.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+$('#menu').addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+
+const links = [...document.querySelectorAll('#menu a')];
+const spy = new IntersectionObserver((entries) => {
+  for (const { isIntersecting, target } of entries) {
+    if (isIntersecting) links.forEach((a) => a.classList.toggle('active', a.hash === `#${target.id}`));
+  }
+}, { rootMargin: '-45% 0px -54% 0px' });
+document.querySelectorAll('main section').forEach((s) => spy.observe(s));
+
 // Canvas helper: sizes to CSS box, animates only while on screen
 function scene(canvas, draw) {
   const ctx = canvas.getContext('2d');
