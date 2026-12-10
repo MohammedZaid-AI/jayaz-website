@@ -24,6 +24,13 @@ const spy = new IntersectionObserver((entries) => {
 }, { rootMargin: '-45% 0px -54% 0px' });
 document.querySelectorAll('main section').forEach((s) => spy.observe(s));
 
+// Card spotlight
+document.querySelectorAll('.card').forEach((card) => card.addEventListener('pointermove', (e) => {
+  const r = card.getBoundingClientRect();
+  card.style.setProperty('--x', `${e.clientX - r.left}px`);
+  card.style.setProperty('--y', `${e.clientY - r.top}px`);
+}));
+
 // Canvas helper: sizes to CSS box, animates only while on screen
 function scene(canvas, draw) {
   const ctx = canvas.getContext('2d');
