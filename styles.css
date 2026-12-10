@@ -42,5 +42,21 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
 @keyframes rise { to { opacity: 1; transform: none; filter: none; } }
 @keyframes bob { 50% { translate: 0 7px; } }
 
+.band { max-width: 1180px; margin: 0 auto; padding: clamp(5rem, 12vh, 9rem) clamp(1.25rem, 5vw, 3rem); scroll-margin-top: 2rem; }
+.eyebrow { color: var(--gold); text-transform: uppercase; font-size: .72rem; font-weight: 500; letter-spacing: .38em; margin-bottom: 1.2rem; }
+h2 { font: 300 clamp(2rem, 4.5vw, 3.4rem)/1.18 var(--display); max-width: 18ch; margin-bottom: 1.4rem; text-wrap: balance; }
+h3 { font: 400 1.25rem var(--display); letter-spacing: .04em; margin-bottom: .6rem; }
+.lead { color: var(--muted); max-width: 60ch; font-size: 1.05rem; margin-bottom: 3rem; }
+.lead:has(+ .lead) { margin-bottom: 1rem; }
+.grid { display: grid; gap: 1.25rem; }
+.three { grid-template-columns: repeat(3, 1fr); }
+.card { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; padding: 2rem; background: linear-gradient(160deg, rgba(255, 255, 255, .055), rgba(255, 255, 255, .012)); }
+.card::before { content: ""; position: absolute; inset: 0; background: radial-gradient(340px circle at var(--x, 50%) var(--y, 50%), rgba(239, 198, 72, .16), transparent 70%); opacity: 0; transition: opacity .35s; pointer-events: none; }
+.card:hover::before { opacity: 1; }
+.card p a:hover { color: var(--gold); }
+.card p { color: var(--muted); font-size: .92rem; overflow-wrap: anywhere; }
+.biz { min-height: 250px; display: flex; flex-direction: column; justify-content: flex-end; }
+.biz b { position: absolute; top: 1.5rem; right: 1.7rem; font: 300 2.6rem var(--display); color: rgba(239, 198, 72, .4); }
+
 footer { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); padding: 2.5rem clamp(1.25rem, 5vw, 4rem); color: var(--muted); font-size: .82rem; }
 footer .brand { color: var(--text); }
