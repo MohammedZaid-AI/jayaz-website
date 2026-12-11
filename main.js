@@ -81,3 +81,22 @@ scene($('#wave'), (ctx, w, h, t) => {
     }
   }
 });
+
+// Dotted globe (decorative: no real locations are marked)
+const points = Array.from({ length: 900 }, (_, i) => {
+  const y = 1 - (i / 899) * 2, r = Math.sqrt(1 - y * y), a = i * 2.39996;
+  return [Math.cos(a) * r, y, Math.sin(a) * r];
+});
+scene($('#globe'), (ctx, w, h, t) => {
+  const R = Math.min(w, h) * 0.42, cos = Math.cos(t * 0.18), sin = Math.sin(t * 0.18);
+  for (const [px, py, pz] of points) {
+    const x = px * cos - pz * sin, z = px * sin + pz * cos;
+    ctx.fillStyle = `rgba(239,198,72,${0.12 + (z + 1) * 0.38})`;
+    const s = 1 + (z + 1) * 0.55;
+    ctx.fillRect(w / 2 + x * R, h / 2 + py * R, s, s);
+  }
+  ctx.strokeStyle = 'rgba(255,255,255,.12)';
+  ctx.beginPath();
+  ctx.ellipse(w / 2, h / 2, R * 1.18, R * 0.36, -0.35, 0, 6.29);
+  ctx.stroke();
+});

@@ -58,5 +58,12 @@ h3 { font: 400 1.25rem var(--display); letter-spacing: .04em; margin-bottom: .6r
 .biz { min-height: 250px; display: flex; flex-direction: column; justify-content: flex-end; }
 .biz b { position: absolute; top: 1.5rem; right: 1.7rem; font: 300 2.6rem var(--display); color: rgba(239, 198, 72, .4); }
 
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+#globe { width: 100%; aspect-ratio: 1; }
+.places { list-style: none; }
+.places li { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+.places strong { font: 400 1.05rem var(--display); }
+.places span { color: var(--muted); }
+
 footer { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); padding: 2.5rem clamp(1.25rem, 5vw, 4rem); color: var(--muted); font-size: .82rem; }
 footer .brand { color: var(--text); }
