@@ -24,6 +24,15 @@ const spy = new IntersectionObserver((entries) => {
 }, { rootMargin: '-45% 0px -54% 0px' });
 document.querySelectorAll('main section').forEach((s) => spy.observe(s));
 
+// Scroll reveals
+document.documentElement.classList.add('js');
+const reveal = new IntersectionObserver((entries) => {
+  for (const { isIntersecting, target } of entries) {
+    if (isIntersecting) { target.classList.add('in'); reveal.unobserve(target); }
+  }
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach((el) => reveal.observe(el));
+
 // Card spotlight
 document.querySelectorAll('.card').forEach((card) => card.addEventListener('pointermove', (e) => {
   const r = card.getBoundingClientRect();
